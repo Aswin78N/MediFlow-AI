@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Medical Record | MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b132b;
+            color: white;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab8d0;
+            margin-bottom: 25px;
+        }
+
+        .form-box {
+            background: #162440;
+            padding: 30px;
+            border-radius: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #dce6f5;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #30415f;
+            border-radius: 8px;
+            background: #0b1933;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #00c6e8;
+            color: #061426;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00e0ff;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #ffcc70;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Medical Record</h1>
+    <p class="subtitle">MediFlow AI - Doctor Portal</p>
+
+    <div class="form-box">
+
+        <form method="POST" action="/add-medical-record">
+
+            <label>Select Patient</label>
+
+            <select name="patient_id" required>
+                <option value="">Select Patient</option>
+
+                {% for patient in patients %}
+                <option value="{{ patient.id }}">
+                    {{ patient.full_name }} (ID: {{ patient.id }})
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Visit Date</label>
+            <input type="date" name="visit_date" value="{{ today }}" max="{{ today }}" required>
+
+            <label>Diagnosis</label>
+            <input type="text" name="diagnosis"
+                   placeholder="Enter doctor's diagnosis" required>
+
+            <label>Treatment</label>
+            <textarea name="treatment"
+                      placeholder="Enter treatment details" required></textarea>
+
+            <label>Doctor Notes</label>
+            <textarea name="notes"
+                      placeholder="Additional notes (optional)"></textarea>
+
+            <button type="submit">Save Medical Record</button>
+
+        </form>
+
+        <a href="/dashboard" class="back">← Back to Doctor Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
