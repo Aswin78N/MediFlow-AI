@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointments - MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #081426;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #35d6e8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9eb2c8;
+            margin-bottom: 25px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: #12334b;
+            color: #35d6e8;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #14263d;
+            border: 1px solid #29435e;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #102139;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #29435e;
+        }
+
+        th {
+            color: #35d6e8;
+            background: #142b45;
+        }
+
+        td {
+            color: #dce8f5;
+        }
+
+        .priority {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .HIGH {
+            background: #57232d;
+            color: #ff7b87;
+        }
+
+        .MEDIUM {
+            background: #59401e;
+            color: #ffc66d;
+        }
+
+        .LOW {
+            background: #174b3b;
+            color: #70e6b1;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #9eb2c8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div>
+            <h1>Doctor Appointment Management</h1>
+            <p class="subtitle">View patient appointments and smart priority assessments.</p>
+        </div>
+
+        <a href="/dashboard" class="back-btn">← Dashboard</a>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search patient, department or priority..."
+        onkeyup="searchAppointments()"
+    >
+
+    <div class="table-container">
+
+        <table id="appointmentTable">
+
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Patient Name</th>
+                    <th>Department</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Symptoms</th>
+                    <th>Smart Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.token_number }}</td>
+
+                    <td>{{ appointment.patient_name }}</td>
+
+                    <td>{{ appointment.department }}</td>
+
+                    <td>{{ appointment.doctor }}</td>
+
+                    <td>{{ appointment.appointment_date }}</td>
+
+                    <td>{{ appointment.appointment_time }}</td>
+
+                    <td>{{ appointment.symptoms }}</td>
+
+                    <td>
+                        {% set priority = appointment.priority or 'LOW' %}
+                        <span class="priority {{ priority }}">
+                            {{ priority }}
+                        </span>
+                    </td>
+
+                    <td>{{ appointment.status }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="empty">
+                        No appointments available.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        function searchAppointments() {
+            let input = document.getElementById("searchInput");
+            let filter = input.value.toLowerCase();
+            let table = document.getElementById("appointmentTable");
+            let rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                let text = rows[i].innerText.toLowerCase();
+
+                rows[i].style.display =
+                    text.includes(filter) ? "" : "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
