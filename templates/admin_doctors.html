@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Doctors - MediFlow AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #081426;
+    color: white;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #101f35;
+    position: fixed;
+    padding: 30px 20px;
+}
+
+.logo {
+    color: #00d5ff;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #073b58;
+    color: #00d5ff;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.summary {
+    background: #142943;
+    border: 1px solid #24415f;
+    border-radius: 14px;
+    padding: 25px;
+    width: 250px;
+    margin-bottom: 30px;
+}
+
+.summary h3 {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.summary h2 {
+    color: #00d5ff;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    background: #142943;
+    border: 1px solid #294663;
+    border-radius: 9px;
+    color: white;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.table-container {
+    background: #142943;
+    border-radius: 14px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 17px;
+    text-align: left;
+    border-bottom: 1px solid #29415c;
+}
+
+th {
+    color: #00d5ff;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+tr:hover {
+    background: #1b3552;
+}
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">MediFlow AI</div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/admin-patients">All Patients</a>
+    <a href="/admin-doctors" class="active">All Doctors</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+    <h1>Doctor Management</h1>
+    <p class="subtitle">View and monitor registered hospital doctors.</p>
+
+    <div class="summary">
+        <h3>Total Registered Doctors</h3>
+        <h2>{{ doctor_count }}</h2>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Search doctor by name or email..."
+        onkeyup="searchDoctors()"
+    >
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Doctor Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody id="doctorTable">
+
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor["id"] }}</td>
+                    <td>{{ doctor["full_name"] }}</td>
+                    <td>{{ doctor["email"] }}</td>
+                    <td>{{ doctor["phone"] or "Not provided" }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty">
+                        No doctors registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function searchDoctors() {
+    let input = document.getElementById("search");
+    let filter = input.value.toLowerCase();
+    let rows = document.querySelectorAll("#doctorTable tr");
+
+    rows.forEach(function(row) {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
