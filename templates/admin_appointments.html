@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Appointments - MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #111c32;
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            color: #22d3ee;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #164e63;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        h1 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #17243b;
+            padding: 25px;
+            border-radius: 12px;
+            width: 220px;
+            margin-bottom: 30px;
+            border: 1px solid #263650;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .card h2 {
+            color: #22d3ee;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .table-box {
+            background: #17243b;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .search {
+            width: 100%;
+            padding: 13px;
+            margin: 20px 0;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #22d3ee;
+        }
+
+        td {
+            color: #cbd5e1;
+        }
+
+        .status-select {
+            background: #0b1120;
+            color: #22d3ee;
+            border: 1px solid #334155;
+            padding: 9px;
+            border-radius: 6px;
+        }
+
+        .update-btn {
+            background: #0891b2;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #0e7490;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        .message {
+            background: #164e63;
+            color: #a5f3fc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>MediFlow AI</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/admin-patients">All Patients</a>
+        <a href="/admin-doctors">All Doctors</a>
+        <a href="/admin-appointments">Appointments</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Appointment Management</h1>
+        <p class="subtitle">Monitor and update hospital appointments.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <h2>{{ appointment_count }}</h2>
+        </div>
+
+        <div class="table-box">
+
+            <h2>All Appointments</h2>
+
+            <input type="text" id="searchInput"
+                   class="search"
+                   placeholder="Search patient, doctor or status...">
+
+            <table id="appointmentTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Symptoms</th>
+                        <th>Priority</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+                        <td>{{ appointment["id"] }}</td>
+                        <td>{{ appointment["patient_name"] or "Unknown" }}</td>
+                        <td>{{ appointment["doctor_name"] or "Not Assigned" }}</td>
+                        <td>{{ appointment["appointment_date"] }}</td>
+                        <td>{{ appointment["appointment_time"] }}</td>
+                        <td>{{ appointment["symptoms"] }}</td>
+                        <td>{{ appointment["priority"] }}</td>
+
+                        <td>{{ appointment["status"] }}</td>
+
+                        <td>
+                            <form method="POST"
+                                  action="/admin-update-appointment/{{ appointment['id'] }}">
+
+                                <select name="status" class="status-select">
+                                    <option value="Pending"
+                                        {% if appointment["status"] == "Pending" %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Confirmed"
+                                        {% if appointment["status"] == "Confirmed" %}selected{% endif %}>
+                                        Confirmed
+                                    </option>
+
+                                    <option value="Completed"
+                                        {% if appointment["status"] == "Completed" %}selected{% endif %}>
+                                        Completed
+                                    </option>
+
+                                    <option value="Cancelled"
+                                        {% if appointment["status"] == "Cancelled" %}selected{% endif %}>
+                                        Cancelled
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No appointments available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function() {
+            let value = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#appointmentTable tbody tr");
+
+            rows.forEach(function(row) {
+                row.style.display = row.innerText.toLowerCase().includes(value)
+                    ? ""
+                    : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>
