@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bed Management | MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071426;
+            color: #eaf4ff;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            background: #0b1d33;
+            padding: 28px 18px;
+            border-right: 1px solid #193b58;
+        }
+
+        .logo {
+            color: #28d7e5;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #a9bfd3;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #123d56;
+            color: #29d9e6;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #91a9c0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #10243b;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid #1d3d58;
+        }
+
+        .card p {
+            color: #9bb3c9;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            color: #28d7e5;
+        }
+
+        .available h2 {
+            color: #37d99b;
+        }
+
+        .occupied h2 {
+            color: #ff7979;
+        }
+
+        .panel {
+            background: #10243b;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #1d3d58;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .allocation-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            color: #a9bfd3;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #31516b;
+            background: #071426;
+            color: white;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #18bfcf;
+            color: #061725;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #36dce8;
+        }
+
+        .release-btn {
+            background: #ff7777;
+            color: #210808;
+            padding: 9px 12px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #29435c;
+        }
+
+        th {
+            color: #29d7e5;
+            font-size: 13px;
+        }
+
+        td {
+            color: #d5e3f0;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.available {
+            background: #123f34;
+            color: #42e2a1;
+        }
+
+        .status.occupied {
+            background: #4b252d;
+            color: #ff8585;
+        }
+
+        .flash {
+            background: #123b43;
+            color: #5de7e5;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">✚ MediFlow AI</div>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/admin-patients">All Patients</a>
+        <a href="/admin-doctors">All Doctors</a>
+        <a href="/admin-appointments">Appointments</a>
+        <a href="/admin-beds" class="active">Bed Management</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>Smart Bed Management</h1>
+                <p class="subtitle">Hospital bed availability and patient allocation</p>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Hospital Beds</p>
+                <h2>{{ total_beds }}</h2>
+            </div>
+
+            <div class="card available">
+                <p>Available Beds</p>
+                <h2>{{ available_beds }}</h2>
+            </div>
+
+            <div class="card occupied">
+                <p>Occupied Beds</p>
+                <h2>{{ occupied_beds }}</h2>
+            </div>
+
+            <div class="card">
+                <p>General Ward</p>
+                <h2>{{ general_beds }}</h2>
+            </div>
+
+            <div class="card">
+                <p>ICU Beds</p>
+                <h2>{{ icu_beds }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Emergency Beds</p>
+                <h2>{{ emergency_beds }}</h2>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h2>Allocate Bed to Patient</h2>
+
+            <form action="/admin-allocate-bed" method="POST"
+                  class="allocation-form">
+
+                <div>
+                    <label>Select Available Bed</label>
+                    <select name="bed_id" required>
+                        <option value="">Choose Bed</option>
+
+                        {% for bed in beds %}
+                            {% if bed.status == 'Available' %}
+                                <option value="{{ bed.id }}">
+                                    {{ bed.bed_number }} - {{ bed.department }}
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Patient</label>
+                    <select name="patient_id" required>
+                        <option value="">Choose Patient</option>
+
+                        {% for patient in patients %}
+                            <option value="{{ patient.id }}">
+                                {{ patient.full_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit">Allocate Bed</button>
+
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Hospital Bed Details</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bed Number</th>
+                            <th>Department</th>
+                            <th>Bed Type</th>
+                            <th>Patient</th>
+                            <th>Admission Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for bed in beds %}
+                        <tr>
+                            <td>{{ bed.bed_number }}</td>
+                            <td>{{ bed.department }}</td>
+                            <td>{{ bed.bed_type }}</td>
+
+                            <td>
+                                {{ bed.patient_name or 'Not Assigned' }}
+                            </td>
+
+                            <td>
+                                {{ bed.admitted_date or '-' }}
+                            </td>
+
+                            <td>
+                                {% if bed.status == 'Available' %}
+                                    <span class="status available">
+                                        Available
+                                    </span>
+                                {% else %}
+                                    <span class="status occupied">
+                                        Occupied
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if bed.status == 'Occupied' %}
+                                    <form method="POST"
+                                          action="/admin-release-bed/{{ bed.id }}">
+                                        <button class="release-btn"
+                                                type="submit">
+                                            Release
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7">No beds available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
