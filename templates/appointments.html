@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b132b;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab8d0;
+            margin-bottom: 25px;
+        }
+
+        .form-box {
+            background: #162440;
+            padding: 30px;
+            border-radius: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+            color: #dce6f5;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0b1933;
+            border: 1px solid #30415f;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .priority-info {
+            background: #102d49;
+            border: 1px solid #00bcd4;
+            padding: 17px;
+            border-radius: 10px;
+            margin-top: 22px;
+            line-height: 1.7;
+        }
+
+        .priority-info h3 {
+            color: #00d4ff;
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #00c6e8;
+            color: #061426;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00e0ff;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #203353;
+            color: #00e6a8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Book Your Appointment</h1>
+    <p class="subtitle">MediFlow AI - Smart Hospital Management System</p>
+
+    <div class="form-box">
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/appointments">
+
+            <label>Patient Name</label>
+            <input type="text" value="{{ user_name }}" readonly>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Orthopedics</option>
+                <option>General Medicine</option>
+                <option>Dermatology</option>
+                <option>Pediatrics</option>
+            </select>
+
+            <label>Select Doctor</label>
+            <select name="doctor" required>
+                <option value="">Select Doctor</option>
+                <option>Dr. Arjun</option>
+                <option>Dr. Priya</option>
+                <option>Dr. Rahul</option>
+                <option>Dr. Meena</option>
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date" name="appointment_date"
+                   min="{{ today }}" required>
+
+            <label>Appointment Time</label>
+            <select name="appointment_time" required>
+                <option value="">Select Time</option>
+                <option>09:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>02:00 PM</option>
+                <option>03:00 PM</option>
+                <option>04:00 PM</option>
+            </select>
+
+            <label>Describe Your Symptoms</label>
+            <textarea name="symptoms"
+                      placeholder="Describe your symptoms clearly..."
+                      required></textarea>
+
+            <div class="priority-info">
+                <h3>Smart Priority Assessment</h3>
+                <p>Our rule-based system will review the symptoms you report and provide a preliminary priority category.</p>
+                <p>HIGH – Urgent clinical assessment</p>
+                <p>MEDIUM – Timely clinical assessment</p>
+                <p>LOW – Routine clinical review</p>
+                <p><small>This is a demonstration aid, not a diagnosis or emergency screening tool. Seek emergency care immediately for severe or life-threatening symptoms; do not wait for an online appointment.</small></p>
+            </div>
+
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+        <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
