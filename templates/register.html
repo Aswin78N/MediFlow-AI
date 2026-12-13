@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071426;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-box {
+            background: #10243d;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #164e63;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #22d3ee;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a8b8cc;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #31516c;
+            border-radius: 7px;
+            background: #071426;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #22d3ee;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #06b6d4;
+            color: #071426;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #22d3ee;
+        }
+
+        .message {
+            background: #164e63;
+            color: white;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            color: #a8b8cc;
+        }
+
+        a {
+            color: #22d3ee;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h2>MediFlow AI</h2>
+        <div class="subtitle">Create Your Account</div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/register">
+
+            <label>Full Name</label>
+            <input type="text"
+                   name="full_name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter your phone number"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Create password"
+                   required
+                   minlength="8">
+
+            <label>Register As</label>
+            <select name="role" required>
+                <option value="">Select your role</option>
+                <option value="Patient">Patient</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Receptionist">Receptionist</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>Already have an account? <a href="/login">Login</a></p>
+
+        <p><a href="/">Back to Home</a></p>
+
+    </div>
+
+</body>
+</html>
