@@ -1,0 +1,7 @@
+
+venv/
+__pycache__/
+*.pyc
+mediflow.db
+.env
+.DS_Store
