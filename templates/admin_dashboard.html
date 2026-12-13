@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow AI - Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071426;
+            color: #ffffff;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #0b1d33;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9bb0c8;
+            font-size: 12px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce8f5;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 9px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #123b55;
+            color: #22d3ee;
+        }
+
+        .sidebar .active {
+            background: #123b55;
+            color: #22d3ee;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #9bb0c8;
+        }
+
+        .admin-label {
+            background: #123b55;
+            color: #22d3ee;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 20px;
+        }
+
+        .stats, .priority, .actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #10243d;
+            border: 1px solid #24435f;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .card p {
+            color: #a9bed3;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            color: #22d3ee;
+            font-size: 32px;
+            margin-top: 15px;
+        }
+
+        .high h2 { color: #ff647c; }
+        .medium h2 { color: #ffb454; }
+        .low h2 { color: #4ade80; }
+
+        .action-card {
+            background: #10243d;
+            border: 1px solid #24435f;
+            padding: 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .action-card:hover {
+            border-color: #22d3ee;
+            transform: translateY(-4px);
+            background: #12304b;
+        }
+
+        .action-card h3 {
+            color: #22d3ee;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #9bb0c8;
+            font-size: 13px;
+        }
+
+        .panel {
+            background: #10243d;
+            border: 1px solid #24435f;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .panel h3 { margin-bottom: 20px; }
+
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 10px;
+            border-bottom: 1px solid #29415b;
+            font-size: 13px;
+        }
+
+        th { color: #22d3ee; }
+        td { color: #dce8f5; }
+
+        .empty { color: #9bb0c8; }
+
+        .view-all {
+            display: inline-block;
+            margin-top: 18px;
+            color: #22d3ee;
+            text-decoration: none;
+        }
+
+        .view-all:hover { text-decoration: underline; }
+
+        .footer {
+            text-align: center;
+            color: #7189a4;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .stats, .priority, .actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .sidebar { width: 190px; }
+            .main { margin-left: 190px; }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .stats, .priority, .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">✚ MediFlow AI</div>
+        <div class="subtitle">Smart Hospital Management</div>
+
+        <a href="/dashboard" class="active">🏠 Dashboard</a>
+        <a href="/admin-patients">👥 All Patients</a>
+        <a href="/admin-doctors">🩺 All Doctors</a>
+        <a href="/admin-appointments">📅 Manage Appointments</a>
+        <a href="/admin-beds">🛏️ Bed Management</a>
+        <a href="/admin-emergency">🚨 Emergency Management</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, {{ admin_name }}!</p>
+            </div>
+            <div class="admin-label">🛡️ Administrator</div>
+        </div>
+
+        <h3 class="section-title">Hospital Overview</h3>
+
+        <div class="stats">
+            <div class="card">
+                <p>👥 Total Patients</p>
+                <h2>{{ patient_count }}</h2>
+            </div>
+
+            <div class="card">
+                <p>🩺 Total Doctors</p>
+                <h2>{{ doctor_count }}</h2>
+            </div>
+
+            <div class="card">
+                <p>📅 Total Appointments</p>
+                <h2>{{ appointment_count }}</h2>
+            </div>
+
+            <div class="card">
+                <p>📋 Medical Records</p>
+                <h2>{{ record_count }}</h2>
+            </div>
+
+            <div class="card">
+                <p>💊 Prescriptions</p>
+                <h2>{{ prescription_count }}</h2>
+            </div>
+
+            <div class="card">
+                <p>🧑‍💼 Receptionists</p>
+                <h2>{{ receptionist_count }}</h2>
+            </div>
+        </div>
+
+        <h3 class="section-title">Patient Priority Overview</h3>
+
+        <div class="priority">
+            <div class="card high">
+                <p>🔴 High Priority</p>
+                <h2>{{ high_count }}</h2>
+            </div>
+
+            <div class="card medium">
+                <p>🟠 Medium Priority</p>
+                <h2>{{ medium_count }}</h2>
+            </div>
+
+            <div class="card low">
+                <p>🟢 Low Priority</p>
+                <h2>{{ low_count }}</h2>
+            </div>
+        </div>
+
+        <h3 class="section-title">Quick Actions</h3>
+
+        <div class="actions">
+            <a href="/admin-patients" class="action-card">
+                <h3>👥 All Patients</h3>
+                <p>View registered patient details.</p>
+            </a>
+
+            <a href="/admin-doctors" class="action-card">
+                <h3>🩺 All Doctors</h3>
+                <p>View registered doctor details.</p>
+            </a>
+
+            <a href="/admin-appointments" class="action-card">
+                <h3>📅 Appointments</h3>
+                <p>Monitor all hospital appointments.</p>
+            </a>
+
+            <a href="/admin-beds" class="action-card">
+                <h3>🛏️ Bed Management</h3>
+                <p>Check available beds and allocate beds to patients.</p>
+            </a>
+
+            <a href="/admin-emergency" class="action-card">
+                <h3>🚨 Emergency Management</h3>
+                <p>Monitor high and medium priority patients and emergency bed availability.</p>
+            </a>
+        </div>
+
+        <div class="panel">
+            <h3>📅 Recent Appointments</h3>
+
+            {% if recent_appointments %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appointment in recent_appointments %}
+                        <tr>
+                            <td>{{ appointment["patient_name"] }}</td>
+                            <td>{{ appointment["department"] }}</td>
+                            <td>{{ appointment["appointment_date"] }}</td>
+                            <td>{{ appointment["priority"] }}</td>
+                            <td>{{ appointment["status"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="/admin-appointments" class="view-all">
+                View All Appointments →
+            </a>
+
+            {% else %}
+            <p class="empty">No appointments available.</p>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            MediFlow AI | Smart Hospital Management System
+            <br><br>
+            Academic Project Prototype
+        </div>
+
+    </div>
+
+</body>
+</html>
