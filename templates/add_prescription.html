@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Prescription | MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #081426;
+            color: #fff;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #11243b;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #24445f;
+        }
+
+        h1 {
+            color: #35d6e8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a9bbcc;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #091a2d;
+            border: 1px solid #34516d;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #20c6d8;
+            color: #071426;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #48e3ef;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #35d6e8;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #ffb0b0;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Medical Prescription</h1>
+    <p class="subtitle">MediFlow AI - Doctor Prescription Management</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/add-prescription">
+
+        <label>Select Patient</label>
+        <select name="patient_id" required>
+            <option value="">Choose Patient</option>
+
+            {% for patient in patients %}
+                <option value="{{ patient.id }}">
+                    {{ patient.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Medicine Name</label>
+        <input type="text" name="medicine_name"
+               placeholder="Enter medicine name" required>
+
+        <label>Dosage</label>
+        <input type="text" name="dosage"
+               placeholder="Example: As prescribed by doctor" required>
+
+        <label>Frequency</label>
+        <select name="frequency" required>
+            <option value="">Select Frequency</option>
+            <option>Once daily</option>
+            <option>Twice daily</option>
+            <option>Three times daily</option>
+            <option>As directed by doctor</option>
+        </select>
+
+        <label>Duration</label>
+        <input type="text" name="duration"
+               placeholder="Example: 5 days" required>
+
+        <label>Instructions</label>
+        <textarea name="instructions"
+                  placeholder="Enter additional instructions"></textarea>
+
+        <button type="submit">Save Prescription</button>
+
+    </form>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
