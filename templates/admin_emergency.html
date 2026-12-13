@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Management - MediFlow AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #071426;
+    color: #ffffff;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: #22d3ee;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #94a3b8;
+}
+
+.back {
+    color: #071426;
+    background: #22d3ee;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #10243d;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #1e3a5f;
+}
+
+.card h3 {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.red { color: #fb7185; }
+.orange { color: #fbbf24; }
+.green { color: #34d399; }
+.cyan { color: #22d3ee; }
+
+.panel {
+    background: #10243d;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #1e3a5f;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    color: #22d3ee;
+    margin-bottom: 18px;
+}
+
+.notice {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #29415e;
+}
+
+th {
+    color: #22d3ee;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+@media(max-width: 650px) {
+    body { padding: 15px; }
+    .panel { overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>
+        <h1>🚨 Emergency Management</h1>
+        <p class="subtitle">MediFlow AI - Emergency Patient Monitoring</p>
+    </div>
+
+    <a href="/dashboard" class="back">← Dashboard</a>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Emergency Cases</h3>
+        <div class="number cyan">{{ total_emergency }}</div>
+    </div>
+
+    <div class="card">
+        <h3>High Priority</h3>
+        <div class="number red">{{ high_priority }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Medium Priority</h3>
+        <div class="number orange">{{ medium_priority }}</div>
+    </div>
+
+    <div class="card">
+        <h3>Emergency Beds Available</h3>
+        <div class="number green">{{ available_emergency_beds }}</div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Emergency Patient Cases</h2>
+
+    <p class="notice">
+        Patients requiring urgent clinical assessment are displayed here.
+        Priority labels are decision-support indicators only. A doctor must
+        assess and confirm the patient's condition.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Symptoms</th>
+                <th>Priority</th>
+                <th>Appointment Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for patient in emergency_patients %}
+            <tr>
+                <td>{{ patient.full_name }}</td>
+                <td>{{ patient.symptoms }}</td>
+                <td>
+                    {% if patient.priority == 'HIGH' %}
+                        <span class="red">HIGH</span>
+                    {% elif patient.priority == 'MEDIUM' %}
+                        <span class="orange">MEDIUM</span>
+                    {% else %}
+                        <span class="green">LOW</span>
+                    {% endif %}
+                </td>
+                <td>{{ patient.appointment_date }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty">
+                    No emergency cases available.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
