@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - MediFlow AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071426;
+            color: white;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #22d3ee;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #a8b8cc;
+            margin-bottom: 30px;
+        }
+
+        .record-card {
+            background: #10243d;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #164e63;
+            margin-bottom: 20px;
+        }
+
+        .record-card h2 {
+            color: #22d3ee;
+            margin-bottom: 20px;
+        }
+
+        .record-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .record-details p {
+            color: #b8c7d9;
+            line-height: 1.8;
+        }
+
+        .record-details strong {
+            color: white;
+        }
+
+        .empty {
+            background: #10243d;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #164e63;
+        }
+
+        .empty h2 {
+            color: #22d3ee;
+            margin-bottom: 12px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #22d3ee;
+            color: #071426;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Medical Records</h1>
+
+    <p class="subtitle">
+        Welcome {{ user_name }}! View your hospital medical records.
+    </p>
+
+    {% if records %}
+
+        {% for record in records %}
+
+        <div class="record-card">
+
+            <h2>Medical Record #{{ loop.index }}</h2>
+
+            <div class="record-details">
+
+                <p>
+                    <strong>Patient ID</strong><br>
+                    {{ record.patient_id }}
+                </p>
+
+                <p>
+                    <strong>Doctor</strong><br>
+                    {{ record.doctor_name }}
+                </p>
+
+                <p>
+                    <strong>Visit Date</strong><br>
+                    {{ record.visit_date }}
+                </p>
+
+                <p>
+                    <strong>Diagnosis</strong><br>
+                    {{ record.diagnosis }}
+                </p>
+
+                <p>
+                    <strong>Treatment</strong><br>
+                    {{ record.treatment }}
+                </p>
+
+                <p>
+                    <strong>Prescription Notes</strong><br>
+                    {{ record.notes }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Medical Records Found</h2>
+            <p>Your medical records will appear here when added by your doctor.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
